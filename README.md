@@ -15,7 +15,7 @@ A collection of standalone programs offering tools for file management, system o
 
 ## 📄 [PDF and Image Tools](pdf-and-image-tools/main.pyw)
 
-![PDF and Image Tools Interface](https://github.com/user-attachments/assets/ecf2f86c-0b00-4cc2-897b-1a981e808317)
+![PDF and Image Tools Interface](https://github.com/user-attachments/assets/2e4c670b-68d0-4e74-9124-260b949225cb)
 
 A comprehensive GUI application for PDF and image manipulation with various processing capabilities.
 
@@ -32,17 +32,18 @@ A comprehensive GUI application for PDF and image manipulation with various proc
 
 ### 🖼️ Image Operations
 
-| Feature               | Description                                                                                                                       |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| **Image To PDF**      | Converts PNG and JPG files to individual PDFs                                                                                     |
-| **Crop Images**       | Crops images based on predefined dimensions                                                                                       |
-| **Merge Images**      | Merges all image files in the directory and saves them as a combination of horizontally and vertically merged PNG and JPG formats |
-| **Convert Images**    | Converts existing image files to duplicate PNG or JPG format                                                                      |
-| **Img To ICO**        | Converts image files to ICO format                                                                                                |
-| **Get Image Colors**  | Gets the average color and most common colors of all images in the directory                                                      |
-| **Crop By 90%**       | Crops images by 90% of their dimensions, removing the outer parts of the image                                                    |
-| **Crop Solid Edges**  | Automatically crops solid color border margins from images                                                                        |
-| **Split Tall Images** | Slices large/tall images into overlapping pieces of a specific size (default 1080px) to prevent LLM Web UI compression            |
+| Feature                | Description                                                                                                                       |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **Image To PDF**       | Converts PNG and JPG files to individual PDFs                                                                                     |
+| **Crop Images**        | Crops images based on predefined dimensions                                                                                       |
+| **Merge Images**       | Merges all image files in the directory and saves them as a combination of horizontally and vertically merged PNG and JPG formats |
+| **Convert PNG ↔️ JPG** | Converts existing image files between PNG and JPG formats                                                                         |
+| **Img To ICO**         | Converts image files to ICO format                                                                                                |
+| **Get Image Colors**   | Gets the average color and most common colors of all images in the directory                                                      |
+| **Crop By 90%**        | Crops images by 90% of their dimensions, removing the outer parts of the image                                                    |
+| **SVG WEBP to PNG**    | Converts SVG and WEBP files to PNG format                                                                                         |
+| **Crop Solid Edges**   | Automatically crops solid color border margins from images                                                                        |
+| **Split Tall Images**  | Slices large/tall images into overlapping pieces of a specific size (default 1080px) to prevent LLM Web UI compression            |
 
 ### 🛠️ General File Operations
 
@@ -50,7 +51,7 @@ A comprehensive GUI application for PDF and image manipulation with various proc
 | ---------------------- | ------------------------------------------------------------------------------------ |
 | **Resave Files**       | Performs lossless optimization and strips metadata from PDFs and images              |
 | **Sanitize**           | Strips metadata and sets a generic filename (`document.pdf` or `image.ext`)          |
-| **Print Metadata**     | Prints out the metadata for all image and PDF files                                  |
+| **Print Info**         | Prints out the metadata for all image and PDF files                                  |
 | **Rename Files**       | Renames all files in a directory with a specified base name and sequential numbering |
 | **Duplicate Detector** | Scans a directory and identifies any duplicate files using MD5 hashing               |
 

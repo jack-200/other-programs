@@ -1,0 +1,169 @@
+QWidget {
+    background-color: #f9fafb;
+    color: #1f2937;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    font-size: 10pt;
+}
+
+QGroupBox {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-top: 1.2em;
+    font-weight: 600;
+    font-size: 10pt;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 10px;
+    padding: 0 5px;
+    background-color: #f9fafb;
+    color: #374151;
+}
+
+QGroupBox#pdf_group {
+    border: 1px solid #e5e7eb;
+}
+
+QGroupBox#pdf_group::title {
+    color: #dc2626;
+}
+
+QGroupBox#image_group {
+    border: 1px solid #e5e7eb;
+}
+
+QGroupBox#image_group::title {
+    color: #2563eb;
+}
+
+QGroupBox#utils_group {
+    border: 1px solid #e5e7eb;
+}
+
+QGroupBox#utils_group::title {
+    color: #4b5563;
+}
+
+QGroupBox#pdf_group QPushButton:hover {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+QGroupBox#pdf_group QPushButton:pressed {
+    background-color: #fca5a5;
+}
+
+QGroupBox#image_group QPushButton:hover {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+QGroupBox#image_group QPushButton:pressed {
+    background-color: #93c5fd;
+}
+
+QPushButton {
+    background-color: #f3f4f6;
+    color: #374151;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    min-height: 22px;
+    min-width: 125px;
+    font-weight: 500;
+}
+
+QPushButton:hover {
+    background-color: #e5e7eb;
+    color: #111827;
+}
+
+QPushButton:pressed {
+    background-color: #d1d5db;
+}
+
+QPushButton#browse_btn {
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: 600;
+    min-width: 65px;
+    border: none;
+}
+
+QPushButton#browse_btn:hover {
+    background-color: #1d4ed8;
+}
+
+QPushButton#browse_btn:pressed {
+    background-color: #1e40af;
+}
+
+QLineEdit {
+    background-color: #ffffff;
+    color: #1f2937;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 5px 8px;
+}
+
+QLineEdit:focus {
+    border: 1px solid #3b82f6;
+}
+
+QTextEdit {
+    background-color: #ffffff;
+    color: #1f2937;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 9.5pt;
+    padding: 6px;
+}
+
+QTextEdit:focus {
+    border: 1px solid #3b82f6;
+}
+
+QPushButton#restart_btn {
+    background-color: #f3f4f6;
+    color: #374151;
+    border: none;
+}
+
+QPushButton#restart_btn:hover {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+QPushButton#restart_btn:pressed {
+    background-color: #fcd34d;
+}
+
+QPushButton#quit_btn {
+    background-color: #f3f4f6;
+    color: #374151;
+    border: none;
+}
+
+QPushButton#quit_btn:hover {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+QPushButton#quit_btn:pressed {
+    background-color: #fca5a5;
+}
+
+QPushButton#clear_btn {
+    background-color: #f3f4f6;
+    color: #374151;
+    border: none;
+}
+
+QPushButton#clear_btn:hover {
+    background-color: #e5e7eb;
+    color: #111827;
+}

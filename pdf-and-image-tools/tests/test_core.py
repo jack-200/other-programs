@@ -1,6 +1,7 @@
 import os
 import shutil
 import sys
+import traceback
 
 import pdf2image
 import PIL.Image
@@ -253,6 +254,108 @@ def test_pdf_encryption_and_decryption():
     assert reader.decrypt(test_password)
 
 
+def create_vertical_gradient_image(width, height):
+    img = PIL.Image.new("RGB", (width, height))
+    pixels = img.load()
+    assert pixels is not None
+    for y in range(height):
+        val = y % 256
+        for x in range(width):
+            pixels[x, y] = (val, (val + 100) % 256, (val * 2) % 256)
+    return img
+
+
+def create_horizontal_gradient_image(width, height):
+    img = PIL.Image.new("RGB", (width, height))
+    pixels_wide = img.load()
+    assert pixels_wide is not None
+    for x in range(width):
+        val = x % 256
+        for y in range(height):
+            pixels_wide[x, y] = (val, (val + 50) % 256, (val * 3) % 256)
+    return img
+
+
+def test_split_large_images_logic():
+    workspace = os.path.join(OUTPUT_DIR, "split_large_images_test")
+    os.makedirs(workspace, exist_ok=True)
+
+    TALL_IMAGE_WIDTH = 500
+    TALL_IMAGE_HEIGHT = 3000
+    TALL_SLICE_SIZE = core.DEFAULT_SLICE_SIZE
+    TALL_OVERLAP = int(TALL_SLICE_SIZE * core.DEFAULT_OVERLAP_RATIO)
+    TALL_STEP = TALL_SLICE_SIZE - TALL_OVERLAP
+
+    tall_img = create_vertical_gradient_image(TALL_IMAGE_WIDTH, TALL_IMAGE_HEIGHT)
+    tall_img_path = os.path.join(workspace, "tall_source.png")
+    tall_img.save(tall_img_path)
+
+    core.input_text = ""
+    core.split_large_images(workspace)
+
+    slice1_path = os.path.join(workspace, "_split_tall_source_01.png")
+    slice2_path = os.path.join(workspace, "_split_tall_source_02.png")
+    slice3_path = os.path.join(workspace, "_split_tall_source_03.png")
+
+    assert os.path.exists(slice1_path)
+    assert os.path.exists(slice2_path)
+    assert os.path.exists(slice3_path)
+
+    with PIL.Image.open(slice1_path) as s1, PIL.Image.open(slice2_path) as s2, PIL.Image.open(slice3_path) as s3:
+        assert s1.size == (TALL_IMAGE_WIDTH, TALL_SLICE_SIZE)
+        assert s2.size == (TALL_IMAGE_WIDTH, TALL_SLICE_SIZE)
+        assert s3.size == (TALL_IMAGE_WIDTH, TALL_SLICE_SIZE)
+
+        o1 = s1.crop((0, TALL_STEP, TALL_IMAGE_WIDTH, TALL_SLICE_SIZE))
+        o2 = s2.crop((0, 0, TALL_IMAGE_WIDTH, TALL_OVERLAP))
+        assert o1.tobytes() == o2.tobytes()
+
+        overlap_start_in_s2 = TALL_IMAGE_HEIGHT - TALL_SLICE_SIZE - TALL_STEP
+        overlap_len = (TALL_STEP + TALL_SLICE_SIZE) - (TALL_IMAGE_HEIGHT - TALL_SLICE_SIZE)
+        o3 = s2.crop((0, overlap_start_in_s2, TALL_IMAGE_WIDTH, TALL_SLICE_SIZE))
+        o4 = s3.crop((0, 0, TALL_IMAGE_WIDTH, overlap_len))
+        assert o3.tobytes() == o4.tobytes()
+
+    for f in os.listdir(workspace):
+        os.remove(os.path.join(workspace, f))
+
+    WIDE_IMAGE_WIDTH = 3000
+    WIDE_IMAGE_HEIGHT = 500
+    WIDE_SLICE_SIZE = 1500
+    WIDE_OVERLAP = int(WIDE_SLICE_SIZE * core.DEFAULT_OVERLAP_RATIO)
+    WIDE_STEP = WIDE_SLICE_SIZE - WIDE_OVERLAP
+
+    wide_img = create_horizontal_gradient_image(WIDE_IMAGE_WIDTH, WIDE_IMAGE_HEIGHT)
+    wide_img_path = os.path.join(workspace, "wide_source.png")
+    wide_img.save(wide_img_path)
+
+    core.input_text = str(WIDE_SLICE_SIZE)
+    core.split_large_images(workspace)
+
+    slice1_wide_path = os.path.join(workspace, "_split_wide_source_01.png")
+    slice2_wide_path = os.path.join(workspace, "_split_wide_source_02.png")
+    slice3_wide_path = os.path.join(workspace, "_split_wide_source_03.png")
+
+    assert os.path.exists(slice1_wide_path)
+    assert os.path.exists(slice2_wide_path)
+    assert os.path.exists(slice3_wide_path)
+
+    with PIL.Image.open(slice1_wide_path) as s1, PIL.Image.open(slice2_wide_path) as s2, PIL.Image.open(slice3_wide_path) as s3:
+        assert s1.size == (WIDE_SLICE_SIZE, WIDE_IMAGE_HEIGHT)
+        assert s2.size == (WIDE_SLICE_SIZE, WIDE_IMAGE_HEIGHT)
+        assert s3.size == (WIDE_SLICE_SIZE, WIDE_IMAGE_HEIGHT)
+
+        o1 = s1.crop((WIDE_STEP, 0, WIDE_SLICE_SIZE, WIDE_IMAGE_HEIGHT))
+        o2 = s2.crop((0, 0, WIDE_OVERLAP, WIDE_IMAGE_HEIGHT))
+        assert o1.tobytes() == o2.tobytes()
+
+        wide_overlap_start_in_s2 = WIDE_IMAGE_WIDTH - WIDE_SLICE_SIZE - WIDE_STEP
+        wide_overlap_len = (WIDE_STEP + WIDE_SLICE_SIZE) - (WIDE_IMAGE_WIDTH - WIDE_SLICE_SIZE)
+        o3 = s2.crop((wide_overlap_start_in_s2, 0, WIDE_SLICE_SIZE, WIDE_IMAGE_HEIGHT))
+        o4 = s3.crop((0, 0, wide_overlap_len, WIDE_IMAGE_HEIGHT))
+        assert o3.tobytes() == o4.tobytes()
+
+
 if __name__ == "__main__":
     try:
         print("Running: test_pdf_merging_and_ocr_verification...")
@@ -279,10 +382,12 @@ if __name__ == "__main__":
         print("Running: test_pdf_encryption_and_decryption...")
         test_pdf_encryption_and_decryption()
 
+        print("Running: test_split_large_images_logic...")
+        test_split_large_images_logic()
+
         print("\nAll available tests PASSED successfully!")
     except Exception as error:
         print(f"\nTests FAILED: {error}")
-        import traceback
 
         traceback.print_exc()
         sys.exit(1)

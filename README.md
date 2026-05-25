@@ -32,15 +32,17 @@ A comprehensive GUI application for PDF and image manipulation with various proc
 
 ### 🖼️ Image Operations
 
-| Feature              | Description                                                                                                                       |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| **Image To PDF**     | Converts PNG and JPG files to individual PDFs                                                                                     |
-| **Crop Images**      | Crops images based on predefined dimensions                                                                                       |
-| **Merge Images**     | Merges all image files in the directory and saves them as a combination of horizontally and vertically merged PNG and JPG formats |
-| **Convert Images**   | Converts existing image files to duplicate PNG or JPG format                                                                      |
-| **Img To ICO**       | Converts image files to ICO format                                                                                                |
-| **Get Image Colors** | Gets the average color and most common colors of all images in the directory                                                      |
-| **Crop By 90%**      | Crops images by 90% of their dimensions, removing the outer parts of the image                                                    |
+| Feature               | Description                                                                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **Image To PDF**      | Converts PNG and JPG files to individual PDFs                                                                                     |
+| **Crop Images**       | Crops images based on predefined dimensions                                                                                       |
+| **Merge Images**      | Merges all image files in the directory and saves them as a combination of horizontally and vertically merged PNG and JPG formats |
+| **Convert Images**    | Converts existing image files to duplicate PNG or JPG format                                                                      |
+| **Img To ICO**        | Converts image files to ICO format                                                                                                |
+| **Get Image Colors**  | Gets the average color and most common colors of all images in the directory                                                      |
+| **Crop By 90%**       | Crops images by 90% of their dimensions, removing the outer parts of the image                                                    |
+| **Crop Solid Edges**  | Automatically crops solid color border margins from images                                                                        |
+| **Split Tall Images** | Slices large/tall images into overlapping pieces of a specific size (default 1080px) to prevent LLM Web UI compression            |
 
 ### 🛠️ General File Operations
 

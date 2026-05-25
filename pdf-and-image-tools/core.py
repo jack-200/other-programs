@@ -37,6 +37,9 @@ class DummyStatusField:
 status_field = DummyStatusField()
 input_text = ""
 
+DEFAULT_SLICE_SIZE = 1080
+DEFAULT_OVERLAP_RATIO = 0.1
+
 
 def ensure_folder(source_path):
     if source_path == "":
@@ -694,3 +697,100 @@ def crop_solid_edges(directory_path):
         results.append(f"Cropped: {out_path}")
     if status_field:
         status_field.setText("\n".join(results))
+
+
+def get_vertical_slices(img, slice_size, overlap_ratio):
+    width, height = img.size
+    slices = []
+    overlap = int(slice_size * overlap_ratio)
+    step = slice_size - overlap
+    y = 0
+    while y + slice_size < height:
+        slices.append(img.crop((0, y, width, y + slice_size)))
+        y += step
+    last_start_y = max(0, height - slice_size)
+    slices.append(img.crop((0, last_start_y, width, height)))
+    return slices
+
+
+def get_horizontal_slices(img, slice_size, overlap_ratio):
+    width, height = img.size
+    slices = []
+    overlap = int(slice_size * overlap_ratio)
+    step = slice_size - overlap
+    x = 0
+    while x + slice_size < width:
+        slices.append(img.crop((x, 0, x + slice_size, height)))
+        x += step
+    last_start_x = max(0, width - slice_size)
+    slices.append(img.crop((last_start_x, 0, width, height)))
+    return slices
+
+
+def split_large_images(directory_path):
+    input_val = get_input()
+    target_slice_size = DEFAULT_SLICE_SIZE
+    if input_val:
+        try:
+            val = int(input_val.strip())
+            if val > 0:
+                target_slice_size = val
+        except ValueError:
+            pass
+
+    overlap_ratio = DEFAULT_OVERLAP_RATIO
+    results = []
+    
+    supported_image_types = ["png", "jpg", "jpeg"]
+    image_paths = index_directory(directory_path, file_types=supported_image_types)
+    
+    for file_path in image_paths:
+        file_name = get_file_name(file_path)
+        is_already_split = file_name.startswith("_split_")
+        if is_already_split:
+            continue
+            
+        img = PIL.Image.open(file_path)
+        width, height = img.size
+        
+        slices = []
+        is_vertical = True
+        
+        is_tall_image = height >= width
+        if is_tall_image:
+            is_large_enough_to_split = height > target_slice_size
+            if is_large_enough_to_split:
+                is_vertical = True
+                slices = get_vertical_slices(img, target_slice_size, overlap_ratio)
+        else:
+            is_large_enough_to_split = width > target_slice_size
+            if is_large_enough_to_split:
+                is_vertical = False
+                slices = get_horizontal_slices(img, target_slice_size, overlap_ratio)
+                
+        if slices:
+            padding = get_padding(len(slices))
+            base = strip_ext(file_name)
+            ext = get_file_type(file_path)
+            
+            for idx, slice_img in enumerate(slices, start=1):
+                padded_idx = str(idx).zfill(padding)
+                out_path = os.path.join(
+                    directory_path,
+                    f"_split_{base}_{padded_idx}.{ext}"
+                )
+                slice_img.save(out_path)
+                
+            results.append(
+                f"Split '{file_name}' ({width}x{height}) into {len(slices)} parts "
+                f"(direction: {'vertical' if is_vertical else 'horizontal'}) using slice size {target_slice_size}."
+            )
+            
+    if not results:
+        msg = f"No images found exceeding slice size {target_slice_size} to split."
+    else:
+        msg = "\n".join(results)
+        
+    if status_field:
+        status_field.setText(msg)
+
